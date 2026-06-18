@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Turniej Trzech · Puchaczów</title>
+<meta name="description" content="Czwórbój: Tenis · FIFA · Poker · Dart. Zwycięzca bierze wszystko. Puchaczów · Grill · Wódka · Honor." />
+<meta name="theme-color" content="#070b10" />
+<link rel="canonical" href="https://velvety-chebakia-9801c9.netlify.app/" />
+<link rel="icon" href="assets/logo.jpg" />
+<!-- Open Graph / social: pełne URL-e, aby podgląd na WhatsApp/FB/Twitter działał -->
+<meta property="og:title" content="Turniej Trzech · Puchaczów" />
+<meta property="og:description" content="Czwórbój: Tenis · FIFA · Poker · Dart. Zwycięzca bierze wszystko." />
+<meta property="og:image" content="https://velvety-chebakia-9801c9.netlify.app/assets/logo.jpg" />
+<meta property="og:url" content="https://velvety-chebakia-9801c9.netlify.app/" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="pl_PL" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Turniej Trzech · Puchaczów" />
+<meta name="twitter:description" content="Czwórbój: Tenis · FIFA · Poker · Dart. Zwycięzca bierze wszystko." />
+<meta name="twitter:image" content="https://velvety-chebakia-9801c9.netlify.app/assets/logo.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#070b10;
+  --ink:#e8f1f8;
+  --muted:#8aa0b2;
+  --accent:#27c7d4;
+  --accent-2:#e0a23b;
+  --line:rgba(255,255,255,.08);
+  --panel:rgba(255,255,255,.035);
+  --panel-2:rgba(255,255,255,.05);
+  --good:#46d39a;
+  --bad:#e0653b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font-family:'Rajdhani',system-ui,sans-serif}
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(80% 40% at 20% -5%, rgba(39,199,212,.14), transparent 60%),
+    radial-gradient(70% 45% at 95% 0%, rgba(224,162,59,.10), transparent 55%),
+    radial-gradient(120% 80% at 50% 120%, rgba(39,199,212,.08), transparent 60%),
+    var(--bg);
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:980px;margin:0 auto;padding:26px 18px 56px}
+
+/* ---------- HEADER ---------- */
+.head{text-align:center;margin-bottom:26px}
+.logo{
+  width:128px;height:128px;margin:0 auto 14px;border-radius:24px;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+  background:radial-gradient(circle at 50% 30%, rgba(39,199,212,.22), rgba(255,255,255,.03));
+  border:1px solid var(--line);
+  box-shadow:0 18px 50px rgba(0,0,0,.5), inset 0 0 30px rgba(39,199,212,.08);
+}
+.logo img{width:100%;height:100%;object-fit:cover;display:block}
+.logo .fallback{font-family:'Oswald';font-size:46px;font-weight:700;color:var(--accent)}
+.eyebrow{
+  font-size:13px;letter-spacing:.32em;color:var(--accent);font-weight:600;
+  text-transform:uppercase;margin-bottom:8px
+}
+h1{
+  font-family:'Oswald';font-weight:700;font-size:clamp(42px,9vw,76px);
+  line-height:.92;letter-spacing:.02em;text-transform:uppercase;
+  background:linear-gradient(180deg,#fff,#9fd9df);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 4px 24px rgba(39,199,212,.25));
+}
+.subtitle{
+  margin-top:10px;font-size:14px;letter-spacing:.28em;color:var(--muted);
+  font-weight:600;text-transform:uppercase
+}
+
+/* ---------- ROSTER ---------- */
+.roster{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:30px 0
+}
+.fighter{
+  position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  background:linear-gradient(180deg,var(--panel-2),rgba(255,255,255,.015));
+  transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  cursor:pointer;
+}
+.fighter:hover, .fighter.open{
+  transform:translateY(-4px);
+  border-color:rgba(39,199,212,.5);
+  box-shadow:0 20px 45px rgba(0,0,0,.55), 0 0 0 1px rgba(39,199,212,.18);
+}
+.port{
+  position:relative;aspect-ratio:3/4;width:100%;overflow:hidden;
+  background:radial-gradient(circle at 50% 25%, rgba(39,199,212,.15), rgba(0,0,0,.25));
+}
+.port img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;
+  transition:transform .35s ease, filter .35s ease}
+.fighter:hover .port img, .fighter.open .port img{transform:scale(1.04)}
+.port .pfallback{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-family:'Oswald';font-size:64px;font-weight:700;color:rgba(255,255,255,.18)
+}
+.port::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 45%, rgba(7,11,16,.92) 100%)}
+.fighter-id{position:absolute;left:0;right:0;bottom:0;padding:12px 14px;z-index:2}
+.fighter-name{font-family:'Oswald';font-size:24px;font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+.fighter-title{font-size:12.5px;letter-spacing:.18em;color:var(--accent);font-weight:600;text-transform:uppercase}
+
+/* expanding stats sector */
+.stats-extra{
+  max-height:0;overflow:hidden;
+  transition:max-height .4s cubic-bezier(.2,.8,.2,1);
+  background:linear-gradient(180deg,rgba(39,199,212,.05),rgba(255,255,255,.02));
+  border-top:1px solid transparent;
+}
+.fighter:hover .stats-extra, .fighter.open .stats-extra{
+  max-height:360px;border-top:1px solid var(--line)
+}
+.stats-in{padding:13px 14px 16px}
+.haslo{
+  font-size:13.5px;font-style:italic;color:var(--ink);opacity:.92;
+  line-height:1.35;margin-bottom:12px;border-left:2px solid var(--accent-2);padding-left:9px
+}
+.stat{margin-bottom:8px}
+.stat-l{display:flex;justify-content:space-between;font-size:11.5px;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:3px;font-weight:600}
+.stat-l b{color:var(--ink)}
+.bar{height:6px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden}
+.bar > i{display:block;height:100%;border-radius:6px;
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  width:0;transition:width .7s ease .1s}
+.fighter:hover .bar > i, .fighter.open .bar > i{width:var(--v)}
+.tap-mobile-hint{display:none;font-size:11px;color:var(--muted);text-align:center;
+  letter-spacing:.1em;padding:6px 0 2px}
+
+/* ---------- PANEL / KLASYFIKACJA ---------- */
+.panel{
+  border:1px solid var(--line);border-radius:18px;background:var(--panel);
+  padding:20px;margin:18px 0
+}
+.sec-title{font-family:'Oswald';font-size:16px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--muted);font-weight:600;margin-bottom:16px;text-align:center}
+
+/* pasek postępu */
+.progress{margin-bottom:18px}
+.progress-l{display:flex;justify-content:space-between;font-size:11.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:6px}
+.progress-l b{color:var(--ink);font-family:'Oswald'}
+.progress-bar{height:7px;border-radius:7px;background:rgba(255,255,255,.07);overflow:hidden}
+.progress-bar > i{display:block;height:100%;border-radius:7px;
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .6s ease}
+
+/* podium */
+.podium{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:12px;align-items:end}
+.pod{
+  position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  background:linear-gradient(180deg,var(--panel-2),rgba(255,255,255,.015));
+  text-align:center;padding-bottom:13px;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s;
+}
+.pod-1{order:2;transform:translateY(-10px)}
+.pod-2{order:1}
+.pod-3{order:3}
+.pod.is-champ{border-color:rgba(224,162,59,.5);
+  box-shadow:0 18px 45px rgba(0,0,0,.5),inset 0 0 30px rgba(224,162,59,.08)}
+.pod-medal{font-size:24px;line-height:1;margin:11px 0 4px;min-height:24px}
+.pod-photo{width:100%;aspect-ratio:1/1;overflow:hidden;
+  background:radial-gradient(circle at 50% 30%,rgba(39,199,212,.15),rgba(0,0,0,.25))}
+.pod-photo img{width:100%;height:100%;object-fit:cover;object-position:center 10%;display:block}
+.pod-name{font-family:'Oswald';font-size:18px;font-weight:700;text-transform:uppercase;margin-top:9px;letter-spacing:.02em}
+.pod-tie{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-2);font-weight:700;margin-top:2px}
+.pod-pts{font-family:'Oswald';font-size:28px;font-weight:700;color:var(--accent);margin-top:4px;line-height:1}
+.pod-1 .pod-pts{color:var(--accent-2)}
+.pod-pts-lbl{font-family:'Rajdhani';font-size:11px;color:var(--muted);letter-spacing:.1em;margin-left:3px}
+.pod-chips{display:flex;justify-content:center;gap:4px;flex-wrap:wrap;margin-top:9px;padding:0 8px}
+.chip{font-size:11px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:8px;
+  padding:2px 6px;display:inline-flex;gap:3px;align-items:center;line-height:1.4}
+.chip b{color:var(--accent);font-family:'Oswald';font-weight:700}
+.chip.empty{color:rgba(255,255,255,.3);background:none;border-style:dashed}
+
+.final-btn{display:block;width:100%;margin-top:16px;padding:12px;border-radius:12px;
+  border:1px solid rgba(224,162,59,.45);cursor:pointer;
+  background:linear-gradient(90deg,rgba(224,162,59,.18),rgba(39,199,212,.10));
+  color:var(--ink);font-family:'Oswald';font-size:16px;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;transition:.2s}
+.final-btn:hover{border-color:var(--accent-2);box-shadow:0 0 0 1px rgba(224,162,59,.3),0 10px 30px rgba(0,0,0,.4)}
+
+.hint{margin-top:14px;font-size:12.5px;color:var(--muted);text-align:center;letter-spacing:.03em}
+
+/* ---------- DYSCYPLINY ---------- */
+.evs-title{font-family:'Oswald';text-align:center;letter-spacing:.3em;color:var(--accent);
+  text-transform:uppercase;font-size:14px;margin:34px 0 16px;font-weight:600}
+.evs{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.ev-card{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:16px;
+  transition:border-color .25s}
+.ev-card.done{border-color:rgba(70,211,154,.4)}
+.ev-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.ev-icon{font-size:24px}
+.ev-name{font-family:'Oswald';font-size:20px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.ev-hint{font-size:11.5px;color:var(--muted);letter-spacing:.04em}
+.ev-done-badge{margin-left:auto;font-size:11px;color:var(--good);font-weight:700;letter-spacing:.08em;opacity:0;transition:.25s}
+.ev-card.done .ev-done-badge{opacity:1}
+.places{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.place{display:flex;align-items:center;gap:9px;font-size:14px}
+.place-medal{font-size:14px;width:18px;text-align:center;filter:grayscale(1) opacity(.45)}
+.place.set .place-medal{filter:none}
+.place-lbl{font-size:11.5px;color:var(--muted);width:74px;letter-spacing:.04em}
+.place-name{font-weight:600;color:var(--ink)}
+.place-name.empty{color:rgba(255,255,255,.25);font-weight:500}
+.place-pts{margin-left:auto;font-family:'Oswald';font-weight:700;color:var(--accent)}
+.tap-hint{font-size:11px;color:var(--muted);letter-spacing:.05em;margin-bottom:7px}
+.tap-row{display:flex;gap:7px;flex-wrap:wrap}
+.tap-btn{
+  flex:1;min-width:74px;padding:9px 6px;border-radius:10px;border:1px solid var(--line);
+  background:rgba(255,255,255,.04);color:var(--ink);font-family:'Rajdhani';font-weight:600;
+  font-size:14px;cursor:pointer;transition:.18s;position:relative
+}
+.tap-btn:hover{border-color:var(--accent);background:rgba(39,199,212,.12)}
+.tap-btn.picked{opacity:.62;border-style:dashed;border-color:rgba(39,199,212,.4)}
+.tap-btn.picked:hover{opacity:1;border-color:var(--bad);background:rgba(224,101,59,.14)}
+.tap-btn .rank{position:absolute;top:-8px;right:-6px;width:20px;height:20px;border-radius:50%;
+  background:var(--accent);color:#04181b;font-family:'Oswald';font-size:12px;font-weight:700;
+  display:flex;align-items:center;justify-content:center}
+.ev-tools{display:flex;gap:14px;margin-top:10px}
+.ev-link{font-size:11.5px;color:var(--muted);background:none;border:none;
+  cursor:pointer;letter-spacing:.05em;text-decoration:underline;padding:2px}
+.ev-link[data-undo]:hover{color:var(--accent)}
+.ev-link[data-clear]:hover{color:var(--bad)}
+
+/* ---------- EKRAN FINAŁOWY ---------- */
+.celebrate{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 28%,rgba(39,199,212,.18),rgba(7,11,16,.94) 70%);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:20px;overflow:hidden}
+.celebrate.show{display:flex;animation:fadeIn .4s ease}
+.celebrate-card{position:relative;z-index:2;max-width:430px;width:100%;text-align:center;
+  border:1px solid rgba(224,162,59,.4);border-radius:24px;padding:30px 24px;
+  background:linear-gradient(180deg,rgba(224,162,59,.10),rgba(255,255,255,.02));
+  box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 0 40px rgba(224,162,59,.08);
+  animation:pop .5s cubic-bezier(.2,.9,.3,1.2)}
+.crown{font-size:58px;line-height:1;filter:drop-shadow(0 6px 18px rgba(224,162,59,.5));animation:floaty 3s ease-in-out infinite}
+.celebrate-eyebrow{font-size:12px;letter-spacing:.32em;color:var(--accent-2);font-weight:700;
+  text-transform:uppercase;margin:10px 0 6px}
+.champ-photos{display:flex;justify-content:center;gap:12px;margin:8px 0 4px}
+.champ-photo{width:148px;height:148px;border-radius:20px;overflow:hidden;
+  border:2px solid var(--accent-2);box-shadow:0 0 40px rgba(224,162,59,.4)}
+.champ-photos.multi .champ-photo{width:108px;height:108px}
+.champ-photo img{width:100%;height:100%;object-fit:cover;object-position:center 10%;display:block}
+.champ-name{font-family:'Oswald';font-weight:700;text-transform:uppercase;line-height:1;
+  font-size:clamp(32px,9vw,52px);margin-top:10px;
+  background:linear-gradient(180deg,#fff,var(--accent-2));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.champ-sub{font-size:12px;letter-spacing:.24em;color:var(--muted);text-transform:uppercase;font-weight:600;margin-top:8px}
+.champ-pts{font-family:'Oswald';font-size:30px;font-weight:700;color:var(--accent-2);margin-top:10px}
+.champ-pts span{font-family:'Rajdhani';font-size:13px;color:var(--muted);letter-spacing:.1em}
+.champ-tag{font-size:12px;letter-spacing:.26em;color:var(--accent);text-transform:uppercase;font-weight:600;margin-top:14px}
+.final-close{margin-top:18px;padding:10px 22px;border-radius:10px;border:1px solid var(--line);
+  background:rgba(255,255,255,.05);color:var(--ink);font-family:'Rajdhani';font-weight:600;
+  font-size:14px;letter-spacing:.05em;cursor:pointer;transition:.18s}
+.final-close:hover{border-color:var(--accent);background:rgba(39,199,212,.12)}
+.confetti{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+.confetti i{position:absolute;top:-16px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(112vh) rotate(560deg);opacity:.7}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:scale(.92) translateY(12px)}to{opacity:1;transform:none}}
+
+/* ---------- FOOTER ---------- */
+.footer{margin-top:40px;text-align:center}
+.footer-tag{font-size:13px;letter-spacing:.28em;color:var(--muted);text-transform:uppercase;font-weight:600}
+.footer-bar{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:18px;flex-wrap:wrap}
+.save-status{font-size:12.5px;color:var(--good);letter-spacing:.05em;display:flex;align-items:center;gap:6px}
+.save-status .dot{width:7px;height:7px;border-radius:50%;background:var(--good);box-shadow:0 0 8px var(--good);transition:background .3s,box-shadow .3s}
+.save-status.offline{color:var(--muted)}
+.save-status.offline .dot{background:var(--muted);box-shadow:none}
+.reset-btn{padding:9px 18px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);
+  color:var(--ink);font-family:'Rajdhani';font-weight:600;font-size:14px;cursor:pointer;letter-spacing:.05em;transition:.18s}
+.reset-btn:hover{border-color:var(--accent-2);background:rgba(224,162,59,.12)}
+
+/* podpowiedź dotyku pokazuj na urządzeniach bez hovera (telefony, część tabletów) */
+@media (hover:none){
+  .tap-mobile-hint{display:block}
+}
+@media(max-width:680px){
+  .roster{grid-template-columns:1fr;max-width:340px;margin-left:auto;margin-right:auto}
+  .evs{grid-template-columns:1fr}
+  .podium{grid-template-columns:1fr;gap:10px}
+  .pod-1,.pod-2,.pod-3{order:0;transform:none}
+  .pod{display:grid;grid-template-columns:auto 64px 1fr auto;align-items:center;
+    text-align:left;padding:0 12px 0 12px;gap:10px;min-height:78px}
+  .pod-medal{margin:0;font-size:22px}
+  .pod-photo{width:64px;height:64px;aspect-ratio:auto;border-radius:12px;margin:7px 0}
+  .pod-name{margin:0}
+  .pod-pts{margin:0}
+  .pod-chips{grid-column:1/-1;justify-content:flex-start;margin:0 0 11px;padding:0}
+  .champ-photos.multi .champ-photo{width:96px;height:96px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="head">
+    <div class="logo" id="logo">
+      <img src="assets/logo.jpg" alt="Logo turnieju" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <span class="fallback" style="display:none">T3</span>
+    </div>
+    <div class="eyebrow">Czwórbój · Zwycięzca bierze wszystko</div>
+    <h1>Turniej Trzech</h1>
+    <div class="subtitle">Puchaczów · Grill · Wódka · Honor</div>
+  </header>
+
+  <section class="roster" id="roster"></section>
+
+  <section class="panel">
+    <div class="sec-title">Klasyfikacja generalna</div>
+    <div id="standings"></div>
+    <div class="hint" id="scoreHint"></div>
+  </section>
+
+  <div class="evs-title">— Dyscypliny —</div>
+  <section class="evs" id="evs"></section>
+
+  <footer class="footer">
+    <div class="footer-tag">Puchaczów · Grill · Wódka · Honor</div>
+    <div class="footer-bar">
+      <span class="save-status" id="saveStatus"><span class="dot"></span><span id="saveTxt">Wyniki zapisują się automatycznie</span></span>
+      <button class="reset-btn" id="resetBtn">Nowy turniej</button>
+    </div>
+  </footer>
+
+</div>
+
+<!-- ekran finałowy (mistrz) -->
+<div class="celebrate" id="celebrate"></div>
+
+<script>
+/* ============ DANE ============ */
+const PLAYERS = [
+  { id:'pawel',  name:'Paweł',  title:'Mistrz Blefu',     img:'assets/pokerzysta.jpg',
+    haslo:'Patrzy ci w oczy, a widzi twoje karty. I twoje konto.',
+    stats:[['Zimna krew',96],['Blef',99],['Precyzja',80],['Refleks',70],['Forma po grillu',58]] },
+  { id:'piotr',  name:'Piotr',  title:'Maszyna z Backhandem', img:'assets/tenisista.jpg',
+    haslo:'Biega po korcie więcej, niż mówi. A mówi naprawdę dużo.',
+    stats:[['Kondycja',90],['Refleks',92],['Precyzja',76],['Gaduła',94],['Zimna krew',54]] },
+  { id:'lukasz', name:'Łukasz', title:'Snajper Tarczy',    img:'assets/darter.jpg',
+    haslo:'180 albo nic. Zwykle nic — ale jak wejdzie, usłyszy o tym cały Puchaczów.',
+    stats:[['Precyzja',96],['Oko',93],['Zimna krew',85],['Refleks',78],['Skromność',14]] },
+];
+
+const EVENTS = [
+  { id:'tenis', icon:'🎾', name:'Tenis', hint:'np. każdy z każdym' },
+  { id:'fifa',  icon:'🎮', name:'FIFA',  hint:'np. mini-liga 1v1' },
+  { id:'poker', icon:'🃏', name:'Poker', hint:'kolejność odpadania' },
+  { id:'dart',  icon:'🎯', name:'Dart',  hint:'np. 501 double out' },
+];
+
+const POINTS = [3,2,1];           // 1. miejsce, 2., 3.
+const STORE_KEY = 'turniej-puchaczow-v2';
+
+/* ============ WSPÓLNY ZAPIS (Supabase) ============
+   Wyniki synchronizują się na żywo między wszystkimi urządzeniami.
+   Gdy brak sieci/konfiguracji → aplikacja działa lokalnie (localStorage). */
+const SUPABASE_URL = 'https://keclagzvvzxxczevivze.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_My77s6Vgfsd6-BKmR8kj0Q_FdJJ0yf3';
+const CLOUD_SLUG   = 'puchaczow';
+const POLL_MS      = 4000;
+
+const CLOUD = (SUPABASE_URL && SUPABASE_KEY) ? {
+  url: SUPABASE_URL.replace(/\/+$/,'') + '/rest/v1/tournament',
+  headers: { apikey:SUPABASE_KEY, Authorization:'Bearer '+SUPABASE_KEY, 'Content-Type':'application/json' }
+} : null;
+
+/* results[eventId] = [playerId_1miejsce, playerId_2, playerId_3] (rosnąco wg miejsc) */
+let results = normalize(load());
+
+function emptyResults(){ const o={}; EVENTS.forEach(e=>o[e.id]=[]); return o; }
+function normalize(r){
+  const o = emptyResults();
+  if(r && typeof r==='object') EVENTS.forEach(e=>{ if(Array.isArray(r[e.id])) o[e.id]=r[e.id].filter(Boolean).slice(0,3); });
+  return o;
+}
+// stabilny „odcisk” wyników — do porównań lokalne vs zdalne
+function sig(r){ return EVENTS.map(e=>e.id+':'+((r&&r[e.id])||[]).join(',')).join('|'); }
+
+function load(){
+  try{ const r = JSON.parse(localStorage.getItem(STORE_KEY)); if(r && typeof r==='object') return r; }catch(e){}
+  return emptyResults();
+}
+function save(){
+  localStorage.setItem(STORE_KEY, JSON.stringify(results));
+  flashSaved('local');
+  cloudPush();
+}
+const pById = id => PLAYERS.find(p=>p.id===id);
+const isAllDone = () => EVENTS.every(e=>(results[e.id]||[]).filter(Boolean).length===3);
+
+/* ============ SYNCHRONIZACJA Z CHMURĄ ============ */
+let pushTimer=null, pushInFlight=false, pollTimer=null, cloudOk=false;
+
+async function cloudGet(){
+  const r = await fetch(`${CLOUD.url}?slug=eq.${encodeURIComponent(CLOUD_SLUG)}&select=results`, { headers:CLOUD.headers });
+  if(!r.ok) throw new Error('GET '+r.status);
+  const rows = await r.json();
+  return rows.length ? rows[0].results : null;
+}
+async function cloudPut(res){
+  const r = await fetch(`${CLOUD.url}?on_conflict=slug`, {
+    method:'POST',
+    headers:{ ...CLOUD.headers, Prefer:'resolution=merge-duplicates,return=minimal' },
+    body: JSON.stringify({ slug:CLOUD_SLUG, results:res, updated_at:new Date().toISOString() })
+  });
+  if(!r.ok) throw new Error('POST '+r.status);
+}
+function cloudPush(){
+  if(!CLOUD) return;
+  clearTimeout(pushTimer);
+  pushTimer = setTimeout(async ()=>{
+    pushInFlight = true;
+    try{ await cloudPut(results); setConn(true); flashSaved('cloud'); }
+    catch(e){ setConn(false); flashSaved('offline'); }
+    finally{ pushInFlight = false; }
+  }, 400);
+}
+async function pull(initial){
+  if(!CLOUD || pushInFlight) return;
+  try{
+    const remote = await cloudGet();
+    setConn(true);
+    if(remote == null){ if(initial) cloudPush(); return; }   // brak wiersza → wgraj swój stan
+    if(sig(normalize(remote)) !== sig(results)){
+      results = normalize(remote);
+      localStorage.setItem(STORE_KEY, JSON.stringify(results));
+      if(initial) prevAllDone = isAllDone();                 // nie wyskakuj z finałem zaraz po wejściu
+      renderAll();
+    }
+  }catch(e){ setConn(false); }
+}
+function startSync(){
+  if(!CLOUD){ setConn(false, true); return; }
+  pull(true);
+  clearInterval(pollTimer);
+  pollTimer = setInterval(()=>pull(false), POLL_MS);
+  document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) pull(false); });
+  window.addEventListener('online',  ()=>pull(false));
+  window.addEventListener('offline', ()=>setConn(false));
+}
+
+/* ============ ROSTER (karty graczy) ============ */
+function renderRoster(){
+  const el = document.getElementById('roster');
+  el.innerHTML = PLAYERS.map(p=>{
+    const initial = p.name[0];
+    const stats = p.stats.map(([l,v])=>`
+      <div class="stat">
+        <div class="stat-l"><span>${l}</span><b>${v}</b></div>
+        <div class="bar"><i style="--v:${v}%"></i></div>
+      </div>`).join('');
+    return `
+    <article class="fighter" data-id="${p.id}" tabindex="0">
+      <div class="port">
+        <img src="${p.img}" alt="${p.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="pfallback" style="display:none">${initial}</div>
+        <div class="fighter-id">
+          <div class="fighter-name">${p.name}</div>
+          <div class="fighter-title">${p.title}</div>
+        </div>
+      </div>
+      <div class="tap-mobile-hint">▾ dotknij, aby zobaczyć statystyki</div>
+      <div class="stats-extra">
+        <div class="stats-in">
+          <div class="haslo">„${p.haslo}”</div>
+          ${stats}
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+
+  // dotyk: na telefonie hover nie działa → klik rozwija
+  el.querySelectorAll('.fighter').forEach(card=>{
+    card.addEventListener('click', ()=>card.classList.toggle('open'));
+  });
+}
+
+/* ============ PUNKTACJA I KLASYFIKACJA ============ */
+function points(){
+  const pts = {}; PLAYERS.forEach(p=>pts[p.id]=0);
+  EVENTS.forEach(e=>{
+    (results[e.id]||[]).forEach((pid,i)=>{ if(pid && POINTS[i]!=null) pts[pid]+=POINTS[i]; });
+  });
+  return pts;
+}
+// ranking z obsługą remisów: ta sama liczba punktów → ta sama pozycja (1,1,3)
+function ranking(){
+  const pts = points();
+  const sorted = [...PLAYERS].sort((a,b)=> pts[b.id]-pts[a.id] || a.name.localeCompare(b.name,'pl'));
+  let pos=0, prevPts=null;
+  const out = sorted.map((p,i)=>{
+    if(prevPts===null || pts[p.id]!==prevPts){ pos=i+1; prevPts=pts[p.id]; }
+    return { id:p.id, p, pts:pts[p.id], pos };
+  });
+  out.forEach(r=>{ r.tie = out.filter(o=>o.pos===r.pos).length>1; });
+  return out;
+}
+// skąd gracz ma punkty — lista dyscyplin + zdobyte miejsce
+function breakdown(pid){
+  const out=[];
+  EVENTS.forEach(e=>{
+    const idx=(results[e.id]||[]).indexOf(pid);
+    if(idx>-1 && POINTS[idx]!=null) out.push({ icon:e.icon, name:e.name, place:idx+1, pts:POINTS[idx] });
+  });
+  return out;
+}
+
+function renderStandings(){
+  const r = ranking();
+  const anyPlayed = r.some(x=>x.pts>0);
+  const played = EVENTS.filter(e=>(results[e.id]||[]).filter(Boolean).length===3).length;
+  const medals=['🥇','🥈','🥉'];
+
+  const podium = r.map((x,i)=>{
+    const chips = breakdown(x.id)
+      .map(b=>`<span class="chip" title="${b.name} — ${b.place}. miejsce">${b.icon}<b>+${b.pts}</b></span>`)
+      .join('') || '<span class="chip empty">brak punktów</span>';
+    return `
+    <div class="pod pod-${i+1} ${i===0&&anyPlayed?'is-champ':''}">
+      <div class="pod-medal">${anyPlayed?medals[x.pos-1]:''}</div>
+      <div class="pod-photo"><img src="${x.p.img}" alt="${x.p.name}" onerror="this.remove()"></div>
+      <div class="pod-name">${x.p.name}</div>
+      ${anyPlayed&&x.tie?'<div class="pod-tie">ex aequo</div>':''}
+      <div class="pod-pts">${x.pts}<span class="pod-pts-lbl">pkt</span></div>
+      <div class="pod-chips">${chips}</div>
+    </div>`;
+  }).join('');
+
+  const progress = `
+    <div class="progress">
+      <div class="progress-l"><span>Postęp turnieju</span><b>${played}/${EVENTS.length}</b></div>
+      <div class="progress-bar"><i style="width:${played/EVENTS.length*100}%"></i></div>
+    </div>`;
+
+  const finalBtn = isAllDone() ? '<button class="final-btn" id="openFinal">🏆 Zobacz finał</button>' : '';
+
+  document.getElementById('standings').innerHTML = progress + `<div class="podium">${podium}</div>` + finalBtn;
+
+  document.getElementById('scoreHint').innerHTML =
+    `Punktacja: 1. — 3 pkt · 2. — 2 pkt · 3. — 1 pkt` +
+    (anyPlayed ? '' : '&nbsp;·&nbsp; Turniej jeszcze się nie zaczął');
+
+  const fb = document.getElementById('openFinal');
+  if(fb) fb.addEventListener('click', openCelebration);
+}
+
+/* ============ DYSCYPLINY ============ */
+function renderEvents(){
+  const el = document.getElementById('evs');
+  el.innerHTML = EVENTS.map(e=>{
+    const order = results[e.id]||[];
+    const done = order.filter(Boolean).length===3;
+    const places = [0,1,2].map(i=>{
+      const pid = order[i];
+      const nm = pid ? pById(pid).name : '—';
+      return `<div class="place ${pid?'set':''}">
+        <span class="place-medal">${['🥇','🥈','🥉'][i]}</span>
+        <span class="place-lbl">${i+1}. miejsce</span>
+        <span class="place-name ${pid?'':'empty'}">${nm}</span>
+        <span class="place-pts">${pid?'+'+POINTS[i]:'—'}</span>
+      </div>`;
+    }).join('');
+    const btns = PLAYERS.map(p=>{
+      const idx = order.indexOf(p.id);
+      const picked = idx>-1;
+      return `<button class="tap-btn ${picked?'picked':''}" data-ev="${e.id}" data-p="${p.id}"
+        title="${picked?'Kliknij, by cofnąć':'Kliknij, aby przypisać miejsce'}">
+        ${p.name}${picked?`<span class="rank">${idx+1}</span>`:''}
+      </button>`;
+    }).join('');
+    const tools = order.length ? `<div class="ev-tools">
+        <button class="ev-link" data-undo="${e.id}">↶ cofnij ostatnie</button>
+        <button class="ev-link" data-clear="${e.id}">✕ wyczyść</button>
+      </div>` : '';
+    return `
+    <article class="ev-card ${done?'done':''}">
+      <div class="ev-head">
+        <span class="ev-icon">${e.icon}</span>
+        <div>
+          <div class="ev-name">${e.name}</div>
+          <div class="ev-hint">${e.hint}</div>
+        </div>
+        <span class="ev-done-badge">✓ rozegrane</span>
+      </div>
+      <div class="places">${places}</div>
+      <div class="tap-hint">Klikaj w kolejności miejsc · ponowne kliknięcie cofa wybór</div>
+      <div class="tap-row">${btns}</div>
+      ${tools}
+    </article>`;
+  }).join('');
+
+  // klik gracza: przypisz kolejne miejsce, a jeśli już wybrany → cofnij (umożliwia poprawę kolejności)
+  el.querySelectorAll('.tap-btn').forEach(b=>{
+    b.addEventListener('click',()=>{
+      const ev=b.dataset.ev, p=b.dataset.p;
+      results[ev]=results[ev]||[];
+      const i=results[ev].indexOf(p);
+      if(i>-1){ results[ev].splice(i,1); }                      // odznacz (re-ranking automatyczny)
+      else if(results[ev].length<3){ results[ev].push(p); }     // przypisz następne miejsce
+      save(); renderAll();
+    });
+  });
+  el.querySelectorAll('[data-undo]').forEach(b=>{
+    b.addEventListener('click',()=>{ (results[b.dataset.undo]||[]).pop(); save(); renderAll(); });
+  });
+  el.querySelectorAll('[data-clear]').forEach(b=>{
+    b.addEventListener('click',()=>{ results[b.dataset.clear]=[]; save(); renderAll(); });
+  });
+}
+
+/* ============ EKRAN FINAŁOWY ============ */
+function openCelebration(){
+  const champs = ranking().filter(r=>r.pos===1);
+  const multi = champs.length>1;
+  const photos = champs.map(c=>`<div class="champ-photo"><img src="${c.p.img}" alt="${c.p.name}" onerror="this.remove()"></div>`).join('');
+  const names  = champs.map(c=>c.p.name).join(' & ');
+  const pts    = champs[0].pts;
+  document.getElementById('celebrate').innerHTML = `
+    <div class="confetti" id="confetti"></div>
+    <div class="celebrate-card">
+      <div class="crown">👑</div>
+      <div class="celebrate-eyebrow">${multi?'Remis na szczycie':'Mistrz turnieju'}</div>
+      <div class="champ-photos ${multi?'multi':''}">${photos}</div>
+      <div class="champ-name">${names}</div>
+      <div class="champ-sub">Puchaczów · ${new Date().getFullYear()}</div>
+      <div class="champ-pts">${pts} <span>pkt</span></div>
+      <div class="champ-tag">Grill · Wódka · Honor</div>
+      <button class="final-close" id="closeFinal">Zamknij</button>
+    </div>`;
+  spawnConfetti();
+  document.getElementById('celebrate').classList.add('show');
+  document.getElementById('closeFinal').addEventListener('click', closeCelebration);
+}
+function closeCelebration(){ document.getElementById('celebrate').classList.remove('show'); }
+function spawnConfetti(){
+  const wrap = document.getElementById('confetti'); if(!wrap) return;
+  const cols = ['var(--accent)','var(--accent-2)','var(--good)','#ffffff','var(--bad)'];
+  let html='';
+  for(let i=0;i<60;i++){
+    const left=Math.random()*100, delay=Math.random()*2.4, dur=2.6+Math.random()*2.4;
+    const w=6+Math.random()*6, rot=Math.random()*360, col=cols[i%cols.length];
+    html+=`<i style="left:${left}%;width:${w}px;height:${w*1.6}px;background:${col};transform:rotate(${rot}deg);animation-delay:${delay}s;animation-duration:${dur}s"></i>`;
+  }
+  wrap.innerHTML=html;
+}
+
+/* ============ WSPÓLNE ============ */
+let prevAllDone = isAllDone();   // stan początkowy — by finał nie wyskakiwał po odświeżeniu
+function renderAll(){
+  renderStandings();
+  renderEvents();
+  const now = isAllDone();
+  if(now && !prevAllDone) openCelebration();   // auto-finał tylko w momencie domknięcia turnieju
+  prevAllDone = now;
+}
+
+let saveTimer;
+function setConn(ok, localOnly){
+  cloudOk = ok;
+  const s = document.getElementById('saveStatus');
+  if(s) s.classList.toggle('offline', !ok);
+  if(localOnly){ setConnTxt('Wyniki zapisują się automatycznie'); }
+}
+function setConnTxt(t){ const el=document.getElementById('saveTxt'); if(el) el.textContent=t; }
+function flashSaved(mode){
+  const t=document.getElementById('saveTxt'); if(!t) return;
+  t.textContent = mode==='cloud'   ? '✓ Zapisano w chmurze'
+                : mode==='offline' ? '⚠ Brak sieci — zapisano lokalnie'
+                : '✓ Zapisano';
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(()=>{
+    setConnTxt( CLOUD ? (cloudOk ? 'Wyniki synchronizują się na żywo' : 'Tryb offline — zapis lokalny')
+                      : 'Wyniki zapisują się automatycznie' );
+  },1600);
+}
+
+document.getElementById('resetBtn').addEventListener('click',()=>{
+  if(confirm('Wyzerować cały turniej? Wyniki znikną u wszystkich.')){
+    EVENTS.forEach(e=>results[e.id]=[]); save(); closeCelebration(); renderAll();
+  }
+});
+// zamknięcie finału: klik w tło lub Escape
+document.getElementById('celebrate').addEventListener('click', e=>{ if(e.target.id==='celebrate') closeCelebration(); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeCelebration(); });
+
+renderRoster();
+renderAll();
+startSync();
+</script>
+</body>
+</html>
